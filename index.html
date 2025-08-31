@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz App</title>
+</head>
+<body>
+  <h1>Simple Quiz</h1>
+  <div id="quiz"></div>
+  <button onclick="submitQuiz()">Submit</button>
+  <p id="result"></p>
+
+  <script>
+    const questions = [
+      {q: "Capital of France?", options:["Berlin","Madrid","Paris","Rome"], answer:2},
+      {q: "5 + 7 ?", options:["10","12","11","13"], answer:1}
+    ];
+    let answers = [];
+
+    let quizDiv = document.getElementById("quiz");
+    questions.forEach((q, i) => {
+      quizDiv.innerHTML += `<p>${q.q}</p>`;
+      q.options.forEach((opt, j) => {
+        quizDiv.innerHTML += `<input type="radio" name="q${i}" value="${j}"> ${opt}<br>`;
+      });
+    });
+
+    function submitQuiz(){
+      let score = 0;
+      questions.forEach((q,i)=>{
+        let sel = document.querySelector(`input[name=q${i}]:checked`);
+        if(sel && parseInt(sel.value) === q.answer) score++;
+      });
+      document.getElementById("result").innerText = 
+        `You scored ${score} out of ${questions.length}`;
+    }
+  </script>
+</body>
+</html>
